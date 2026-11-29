@@ -12,7 +12,7 @@ The first version runs on the **Multitech Micro-Professor II (MPF-II)**, a 1982 
 |---|---|---|
 | ![Title screen](docs/img/title.png) | ![A rival in view](docs/img/play.png) | ![Results screen](docs/img/results.png) |
 
-**Version 1.0** (2026-11-29) — tested on a real MPF-II.
+**Version 1.1** (2026-11-29). See [Versions](#versions).
 
 ---
 
@@ -22,12 +22,12 @@ The ready-made files are in [`dist/`](dist/):
 
 | File | What |
 |---|---|
-| `8-bit_paintball_mpf2_v1.0.wav` | Cassette image (133 s). Play it into the MPF-II's tape input. |
-| `8-bit_paintball_mpf2_v1.0.bin` | The program itself: 22,687 bytes for `$4000–$989E`. |
+| `8bit_paintball_mpf2_v1.1.wav` | Cassette image (133 s). Play it into the MPF-II's tape input. |
+| `8bit_paintball_mpf2_v1.1.bin` | The program itself: 22,693 bytes for `$4000–$98A4`. |
 
 **From BASIC:** type `LOADT`, start the tape and wait until the MPF-II shows `PBALL 02 59 OK`, then type `CALL 16384`.
 
-**From the Monitor:** type `4000.989ER`, start the tape, then `4000G`.
+**From the Monitor:** type `4000.98A4R`, start the tape, then `4000G`.
 
 ## How to play
 
@@ -44,8 +44,27 @@ Each turn every player of yours has **8 action points (AP)**:
 | RETURN | End your turn: the computer team (A–D) plays, then you have 8 AP again | — |
 
 - **Firing:** a shot needs a clear line; pillars and other players block it. The chance to hit falls with distance (shown in the panel). **One hit and the player is out.** Watch out for your own team: paint hits whoever stands in the way.
-- **The panel** shows your players' AP (`>` = selected, `*` = the computer team knows where he is right now), the turn, the tile of the marked player `(13,12)`, which rivals are still in, and the last shot.
 - **The computer team** knows only what it has seen. It remembers where it last saw your players, hunts for them there, and otherwise patrols. When a rival spots or shoots one of your players out of view, the screen jumps to show it.
+
+### The screen
+
+![The game screen with explanations](docs/img/panel.png)
+
+**On the map** your players have hollow bodies and the rivals filled ones. The little gun at a player's side shows which way he faces; that is where his paint goes. The triangle above a head marks the selected player. Pillars and walls block both walking and paint. The view follows the selected player; press SPACE to jump to your next one.
+
+**The panel** on the right, from top to bottom:
+
+| Panel | Meaning |
+|---|---|
+| `TEAM` | One line per player of yours: `>2 AP3` = player 2, selected (`>`), 3 action points left this turn. `OUT` = hit, out of the match. A `*` at the end (`4 AP8*`) means the rivals know where this player is **right now**: they saw him on the tile where he stands. Move him somewhere they cannot see and the `*` goes; they will look for him where they saw him last. |
+| `TURN 03` | The turn number. |
+| `(08,11)` | **The map tile of the marked player:** column i and line j of the 16×16 field, as in [`data/map1.txt`](data/map1.txt) (the playing area is 1–14). On screen i grows towards the lower right (the → key) and j towards the lower left (the ↓ key). Your team starts around (13,13) at the bottom, the rivals around (2,2) at the top, the centre is about (8,8). The line is empty while the marker is not on screen. |
+| `RIVALS` `A-CD` | The rivals still in; `-` = out (here B). |
+| `HIT` `80%` | The last shot, yours or a rival's: `HIT`, `MISS` (it flew past) or `WALL` (no one in that direction; the paint hit a pillar or wall), and the chance it had. Cleared when your next turn starts. |
+| `>A AP6` | Only during the computer team's turn: the rival acting and his action points left. At the end of a match: `YOU WIN` or `YOU LOSE`. |
+| Bottom | The keys, as a reminder. |
+
+**The chance to hit** depends only on the distance: 100% next to the target, about 7% less per tile, nothing beyond 15 tiles. The distance counts the longer side of the way plus half the shorter one, so 4 tiles straight and 2 to the side is 5.
 
 **Difficulty** = how far the rivals can see (always a clear line, in any direction):
 
@@ -98,6 +117,13 @@ dist/              ready-made files for the MPF-II
 |---|---|
 | Multitech MPF-II | ✅ Version 1.0 |
 | Apple II | Planned |
+
+## Versions
+
+| Version | Date | What |
+|---|---|---|
+| 1.1 | 2026-11-29 | The panel keeps the hit chance of the last shot. In 1.0 it could change during the computer team's turn to an unrelated number, often 0%. |
+| 1.0 | 2026-11-29 | First release, tested on a real MPF-II. |
 
 ## License
 

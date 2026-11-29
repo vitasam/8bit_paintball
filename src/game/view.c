@@ -66,6 +66,8 @@ static char panel_text[TEXT_ROWS][8];
 static unsigned char panel_dirty[TEXT_ROWS];    /* drawn, not copied yet */
 static unsigned char panel_all;                 /* draw all (after hw_clear) */
 static unsigned char shot_word; /* SHOT_* shown in the panel, 0 = none */
+static unsigned char shot_shown_chance; /* that shot's chance: shot_chance
+                                   itself changes whenever a rival aims */
 static unsigned char shown_turn = 1;    /* turn when shot_word was set */
 
 /* Selection marker: a small solid triangle pointing down at the head,
@@ -193,7 +195,7 @@ static void values(void)
     line[0] = line[1] = line[2] = line[3] = ' ';        /* "100%" / " 53%" */
     line[4] = 0;
     if (shot_word >= SHOT_MISS) {
-        p = (unsigned)shot_chance * 100 / 15;   /* percent, rounded down */
+        p = (unsigned)shot_shown_chance * 100 / 15;   /* percent, rounded down */
         if (p >= 100) {
             line[0] = '1';
         }
@@ -473,6 +475,7 @@ unsigned char view_shot(unsigned char result)
     unsigned char seen;
 
     shot_word = result;
+    shot_shown_chance = shot_chance;
     tile_xy(pl->i, pl->j);
     x0 = tx;
     y0 = ty;

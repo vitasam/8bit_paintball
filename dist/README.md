@@ -2,16 +2,16 @@
 
 | File | Platform | Size | Load |
 |---|---|---|---|
-| `8-bit_paintball_mpf2_v1.0.wav` | MPF-II, cassette image (44.1 kHz, 8-bit mono, 133 s) | 5.9 MB | BASIC: `LOADT` → `PBALL 02 59 OK` → `CALL 16384` |
-| `8-bit_paintball_mpf2_v1.0.bin` | MPF-II, raw program for `$4000–$989E` | 22,687 bytes | Monitor: `4000.989ER` from tape, then `4000G` |
+| `8bit_paintball_mpf2_v1.1.wav` | MPF-II, cassette image (44.1 kHz, 8-bit mono, 133 s) | 5.9 MB | BASIC: `LOADT` → `PBALL 02 59 OK` → `CALL 16384` |
+| `8bit_paintball_mpf2_v1.1.bin` | MPF-II, raw program for `$4000–$98A4` | 22,693 bytes | Monitor: `4000.98A4R` from tape, then `4000G` |
 
-Version 1.0, built from this repo with `make wav` and tested on a real MPF-II.
+Version 1.1, built from this repo with `make wav`. Older versions: see the repo's tags.
 
 Play the `.wav` from a computer or phone into the MPF-II's cassette input (use a volume about the same as for other tapes), or record it onto a cassette first.
 
 SHA-256:
 
 ```
-8670ba2b5e0e48dc861fe5d3d123a9467cb9314097b0fd368d6ec68c3de85c14  8-bit_paintball_mpf2_v1.0.bin
-8240fd1cee2956c3782bdb88b961923cf48df2ddecd8f05d5ae8517e34ed5a00  8-bit_paintball_mpf2_v1.0.wav
+c387546bd9f2dcb634f6b2c68dfac23fb72761f567f070871ae77d4b81fcb959  8bit_paintball_mpf2_v1.1.bin
+683186e41abc706d270f504f80ef39e4eab20a0853f0ad4a45e0ed952dcba1cf  8bit_paintball_mpf2_v1.1.wav
 ```

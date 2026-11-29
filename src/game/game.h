@@ -58,7 +58,7 @@ extern unsigned char known[TEAM_SIZE];
 extern unsigned char known_i[TEAM_SIZE], known_j[TEAM_SIZE];
 
 /* Version shown on the start screen. */
-#define GAME_VERSION  "V1.0"
+#define GAME_VERSION  "V1.1"
 
 /* Difficulty, chosen on the start screen: how far the computer team
    sees. 0 = EASY, the default: only as far as your screen shows (the

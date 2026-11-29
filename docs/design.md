@@ -2,7 +2,7 @@
 
 8-bit Paintball is a turn-based paintball tactics game. Nobody gets hurt: you command a team of 4 players, each with action points (AP) per turn to move, turn and fire paint. A computer team with the same rules takes its turn after yours. A player hit by paint is **out** and leaves the field. You win when every rival is out, and lose when all your players are.
 
-This document describes the game as it is in Version 1.0 (MPF-II). The rules live in `src/game/` and are the same for every platform; the numbers on screen (dots, rows, columns) are those of a 280×192 black-and-white bitmap.
+This document describes the game as it is in Version 1.1 (MPF-II). The rules live in `src/game/` and are the same for every platform; the numbers on screen (dots, rows, columns) are those of a 280×192 black-and-white bitmap.
 
 ## The field
 
@@ -34,7 +34,7 @@ A text panel on the right (columns 33–39, behind a line at x = 227):
 | 9 | `TURN 01` |
 | 10 | the tile of the marked player, `(13,12)` = (i, j); blank when the marker is not on screen, so an unseen rival's place is not given away |
 | 11–12 | `RIVALS`, `ABCD` (`-` for a rival who is out) |
-| 13–14 | the last shot: `HIT` / `MISS` / `WALL` and its chance (`93%`); cleared at a new turn |
+| 13–14 | the last shot: `HIT` / `MISS` / `WALL` and the chance that shot had (`93%`); cleared at a new turn |
 | 15 | during the computer turn the rival acting (`>A AP6`); at the end `YOU` / `WIN` or `LOSE` (rows 15–16) |
 | 17–23 | key help |
 
@@ -75,7 +75,7 @@ It plays by the same rules and costs (8 AP per player). Rivals A, B, C, D act on
 
 ## Screens
 
-- **Start screen:** the title picture on the left (an original drawing, 126×192 dots, `data/title.txt`: a paintball player in full gear with his marker across the chest); on the right `MPF2-PAINTBALL V1.0`, `4 AGAINST 4`, the difficulty `< 1 EASY >` and what it means. ←/→ or 1–4 choose, RETURN starts.
+- **Start screen:** the title picture on the left (an original drawing, 126×192 dots, `data/title.txt`: a paintball player in full gear with his marker across the chest); on the right `MPF2-PAINTBALL V1.1`, `4 AGAINST 4`, the difficulty `< 1 EASY >` and what it means. ←/→ or 1–4 choose, RETURN starts.
 - **Match over:** `YOU WIN` / `YOU LOSE` in the panel for 2 s, then the results screen.
 - **Results screen:** the picture again; on the right `YOU WIN!` or `YOU LOSE` and the level, then `TURNS`, `YOUR TEAM LEFT`, `RIVALS LEFT`, your team's `SHOTS`, `HITS`, `SHOTS PER HIT` (one decimal; `-` without hits), `OWN TEAM HIT`, `STEPS`, and the `SCORE`. `START AGAIN?`: Y or RETURN goes back to the start screen (the level stays chosen) for a new match; N ends with `THANKS FOR PLAYING` / `RESET TO LEAVE`.
 

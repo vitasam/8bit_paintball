@@ -24,9 +24,9 @@ The build:
 
 **From BASIC:** `LOADT`, start the tape, wait for `PBALL 02 59 OK` (the last number is the block count in hex), then `CALL 16384`.
 
-**From the Monitor:** `4000.989ER` (start.end, then R to read the tape), then `4000G`.
+**From the Monitor:** `4000.98A4R` (start.end, then R to read the tape), then `4000G`.
 
-The end address is `$4000` + size − 1; for Version 1.0 (22,687 bytes) that is `$989E`. Loading takes about 133 s. To leave the game press RESET; `CALL 16384` (or `4000G`) starts it again from the start screen.
+The end address is `$4000` + size − 1; for Version 1.1 (22,693 bytes) that is `$98A4`. Loading takes about 133 s. To leave the game press RESET; `CALL 16384` (or `4000G`) starts it again from the start screen.
 
 ## Memory map
 
@@ -36,7 +36,7 @@ The end address is `$4000` + size − 1; for Version 1.0 (22,687 bytes) that is 
 | `$0800–$0C8C` | variables (BSS), not on tape |
 | `$1800–$1FFF` | C stack |
 | `$2000–$3FFF` | hi-res page 1 |
-| `$4000–$989E` | the game, loaded from tape; it must end below `$A000` (about 1.8 KB left) |
+| `$4000–$98A4` | the game, loaded from tape; it must end below `$A000` (about 1.8 KB left) |
 | `$A000–$BFFF` | hi-res page 2 |
 | `$C000–$C0FF` | I/O |
 | `$C100–$FFFF` | ROM |
