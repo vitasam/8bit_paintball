@@ -8,12 +8,6 @@ The first version runs on the [**Multitech Micro-Professor II (MPF-II)**](https:
 
 *A short match on EASY, recorded from a simulation of the MPF-II at real speed (long waits shortened), shown at 4:3 as on a TV.*
 
-| Title screen | A match | After the match |
-|---|---|---|
-| ![Title screen](docs/img/title.png) | ![A rival in view](docs/img/play.png) | ![Results screen](docs/img/results.png) |
-
-**Version 1.1** (2026-11-29). See [Versions](#versions).
-
 ---
 
 ## Play it on the MPF-II
