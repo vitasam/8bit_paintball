@@ -1,0 +1,30 @@
+; map1 - paintball field, 16 x 16 tiles (2026-11-26)
+;
+; Line = j (0 at the top), column = i (0 at the left).
+;   .  floor     #  wall     space  void
+;   1-4  start tiles of your players     A-D  start tiles of the computer team
+; On screen the text is turned 45 degrees clockwise: the top-left
+; corner here is the top corner of the map. Converted by tools/map2inc.py.
+;
+; A wall around the field and 20 single-tile pillars to hide behind.
+; Point-symmetric for a fair match: a pillar at (i, j) has a twin at
+; (15-i, 15-j). No two pillars touch, not even at a corner. The corners
+; (2,2) and (13,13) are kept clear for the two teams' start areas:
+; your team (1-4) around (13,13) at the bottom of the screen, the
+; computer team (A-D) mirrored around (2,2) at the top.
+################
+#.D............#
+#C.B#...#..#...#
+#.A..........#.#
+#........#.....#
+#.#..#.....#...#
+#.......#....#.#
+#..#...........#
+#...........#..#
+#.#....#.......#
+#...#.....#..#.#
+#.....#........#
+#.#..........1.#
+#...#..#...#2.3#
+#............4.#
+################

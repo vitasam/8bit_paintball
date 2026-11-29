@@ -1,0 +1,10 @@
+build/
+*.o
+*.lst
+*.map
+*.lbl
+*.wav
+!dist/*.wav
+.venv/
+__pycache__/
+.DS_Store

@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.s    text
+*.inc  text
+*.cfg  text
+*.py   text
+*.md   text
+Makefile text
+*.bin  binary
+*.hgr  binary
+*.wav  binary
+*.png  binary
+*.jpg  binary
