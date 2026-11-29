@@ -43,6 +43,13 @@ Each turn every player of yours has **8 action points (AP)**:
 | SPACE | Select your next player | — |
 | RETURN | End your turn: the computer team (A–D) plays, then you have 8 AP again | — |
 
+**Aiming.** A player always faces one of 8 directions, and his gun shows which; his paint goes only that way, to the nearest player within 45° of it. There are two ways to turn him:
+
+- **Walk:** every step turns him to face the way he walked, at no extra cost. Steps go along the tile edges, so walking leaves him facing up-right, down-right, down-left or up-left on screen.
+- **Turn on the spot:** SHIFT+← / SHIFT+→ turns him 45° for 1 AP. That's the only way to face straight up, down, left or right on screen, or to aim without leaving cover.
+
+So if you have to move anyway, end your walk with a step towards the target and save the AP for shooting.
+
 - **Firing:** a shot needs a clear line; pillars and other players block it. The chance to hit falls with distance (shown in the panel). **One hit and the player is out.** Watch out for your own team: paint hits whoever stands in the way.
 - **The computer team** knows only what it has seen. It remembers where it last saw your players, hunts for them there, and otherwise patrols. When a rival spots or shoots one of your players out of view, the screen jumps to show it.
 
