@@ -2,7 +2,7 @@
 
 A turn-based **paintball** tactics game for 8-bit computers. Two teams of four meet on a field of pillars; nobody gets hurt: a player hit by paint is simply out. You command your team with action points, a computer team plays by the same rules and knows only what it has seen.
 
-The first version runs on the **Multitech Micro-Professor II (MPF-II)**, a 1982 Apple II clone, loaded from cassette. A port to the **Apple II** is planned.
+The first version runs on the [**Multitech Micro-Professor II (MPF-II)**](https://github.com/vitasam/mpf-ii_retro_6502), a 1982 Apple II clone, loaded from cassette. A port to the **Apple II** is planned.
 
 ![A short match: the title screen, moving and firing, the computer team's turn, the results](docs/img/gameplay.gif)
 
