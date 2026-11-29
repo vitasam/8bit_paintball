@@ -6,7 +6,7 @@ This document describes the game as it is in Version 1.1 (MPF-II). The rules liv
 
 ## The field
 
-- A **16×16 tile map** (`data/map1.txt`): a wall around a 14×14 field with **22 single-tile pillars** (paintball bunkers). The field is point-symmetric for a fair match: a pillar at (i, j) has a twin at (15−i, 15−j). No two pillars touch, not even at a corner, and an open lane runs through the middle.
+- A **16×16 tile map** (`data/map1.txt`): a wall around a 14×14 field with **22 single-tile pillars** (paintball bunkers). The field is point-symmetric for a fair match: a pillar at (i, j) has a twin at (15−i, 15−j), and the start tiles mirror each other too. No two pillars touch, not even at a corner. An open lane crosses the middle: the tiles with `i + j = 15`, which run left to right across the screen halfway between the two start corners. The straight line from one start corner to the other is blocked by the pillars at (5,5) and (10,10).
 - Your team starts at the bottom of the screen around (13,13), on (13,12), (12,13), (14,13) and (13,14); the computer team mirrored around (2,2), on (2,3), (3,2), (1,2) and (2,1).
 - Maps are text: line = j, column = i; `.` floor, `#` wall or pillar, space void, `1`–`4` your start tiles, `A`–`D` the computer team's. On screen the text appears turned 45° clockwise.
 
