@@ -3,7 +3,7 @@
  * Two teams of 4 on a 16 x 16 field. Players spend action points to
  * step, turn (8 facing directions) and fire paint; a hit player is out.
  * The computer team takes its turn after yours, with the same rules,
- * and knows only what it has seen. See docs/design.md.
+ * and knows only what it has seen.
  */
 #ifndef GAME_H
 #define GAME_H

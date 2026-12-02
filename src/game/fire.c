@@ -1,6 +1,6 @@
 /* fire.c - firing paint, seeing
  *
- * Rules (see docs/design.md):
+ * Rules:
  *   - a shot costs AP_FIRE (2)
  *   - target: the nearest player (either team: friendly fire) inside the
  *     45-degree slice the shooter faces (dir_of), whose line from the

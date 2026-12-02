@@ -6,9 +6,9 @@
 | `8bit_paintball_mpf2_v1.1.bin` | MPF-II, raw program for `$4000–$98A4` | 22,693 bytes | Monitor: `4000.98A4R` from tape, then `4000G` |
 | `8bit_paintball_apple2_v1.1.dsk` | Apple II+ / IIe, bootable 5¼" disk image (no DOS) | 140 KB | Boot it from drive 1 |
 
-Version 1.1, built from this repo with `make wav` (MPF-II) and `make PLATFORM=apple2` (Apple II). Older versions: see the repo's tags.
+Version 1.1, built from this repo with `make wav` (MPF-II) and `make PLATFORM=apple2` (Apple II).
 
-Play the `.wav` from a computer or phone into the MPF-II's cassette input (use a volume about the same as for other tapes), or record it onto a cassette first.
+Play the `.wav` from a computer or phone into the MPF-II's cassette input.
 
 Boot the `.dsk` in an Apple II emulator, or on a real Apple II with a Disk II controller: write it onto a floppy (for example with ADTPro) or use a drive emulator that reads `.dsk` files. See [platforms/apple2/README.md](../platforms/apple2/README.md).
 

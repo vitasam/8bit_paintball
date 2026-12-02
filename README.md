@@ -114,24 +114,11 @@ make PLATFORM=apple2  # build/apple2/game.dsk
 
 More about the Apple II build, the boot loader and the memory map: [platforms/apple2/README.md](platforms/apple2/README.md).
 
-## Repository layout
-
-```
-src/game/          the game in portable C: rules, computer team, screens (shared by all platforms)
-src/include/       the platform interface the game calls: graphics, text, keys, sound
-src/asm/           6502 assembly shared by the platforms: map view, lines, text, title, sound
-platforms/mpf2/    the MPF-II platform: pages, keyboard, startup, linker config, Makefile
-platforms/apple2/  the Apple II platform: the same, plus the boot loader and the disk image
-data/              field map, font, title picture (text files, edit by hand)
-tools/             Python scripts that turn data/ into assembler includes
-docs/              game design and porting notes, pictures
-dist/              ready-made files for the MPF-II and the Apple II
-```
-
-- [docs/design.md](docs/design.md): the game's rules and behaviour in detail.
 - [docs/porting.md](docs/porting.md): what a new platform has to provide, and how the Apple II port differs.
 
 ## Ports
+
+- [docs/porting.md](docs/porting.md): what a new platform has to provide, and how the Apple II port differs.
 
 | Platform | State |
 |---|---|
