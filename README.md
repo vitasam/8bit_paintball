@@ -2,7 +2,7 @@
 
 A turn-based **paintball** tactics game for 8-bit computers. Two teams of four meet on a field of pillars; nobody gets hurt: a player hit by paint is simply out. You command your team with action points, a computer team plays by the same rules and knows only what it has seen.
 
-The first version runs on the [**Multitech Micro-Professor II (MPF-II)**](https://github.com/vitasam/mpf-ii_retro_6502), a 1982 Apple II clone, loaded from cassette. A port to the **Apple II** is planned.
+The first version runs on the [**Multitech Micro-Professor II (MPF-II)**](https://github.com/vitasam/mpf-ii_retro_6502), a 1982 Apple II clone, loaded from cassette. It also runs on the **Apple II+ and IIe**, from a bootable disk image.
 
 ![A short match: the title screen, moving and firing, the computer team's turn, the results](docs/img/gameplay.gif)
 
@@ -22,6 +22,15 @@ The ready-made files are in [`dist/`](dist/):
 **From BASIC:** type `LOADT`, start the tape and wait until the MPF-II shows `PBALL 02 59 OK`, then type `CALL 16384`.
 
 **From the Monitor:** type `4000.98A4R`, start the tape, then `4000G`.
+
+## Play it on the Apple II
+
+The ready-made disk image is [`dist/8bit_paintball_apple2_v1.1.dsk`](dist/): the same game (version 1.1), called **APPLE2-PAINTBALL** on screen. It boots by itself, with its own loader and no DOS, on an Apple II+ or IIe with 48 KB and a Disk II drive.
+
+- **In an emulator** (tested in [Apple2TS](https://apple2ts.com/)): load the `.dsk` into drive 1 and boot. Choose a monochrome display ("Black and White" in Apple2TS) for the look of the MPF-II; in colour, single dots show colour fringes.
+- **On a real Apple II:** write the image onto a 5¼" floppy (for example with ADTPro), or use a drive emulator that reads `.dsk` files.
+
+The keys are the same as below, except: move with the arrows **or I J K L** (the II+ has no ↑ ↓ keys), and **turn with `,` and `.`** instead of SHIFT + ← / →. More in [platforms/apple2/README.md](platforms/apple2/README.md).
 
 ## How to play
 
@@ -97,27 +106,37 @@ make wav MPF2TOOLS=/path/to/mpf-ii_retro_6502/Misc/MPF2Tools
 
 More about the MPF-II build, memory map and hardware: [platforms/mpf2/README.md](platforms/mpf2/README.md).
 
+The Apple II disk image:
+
+```sh
+make PLATFORM=apple2  # build/apple2/game.dsk
+```
+
+More about the Apple II build, the boot loader and the memory map: [platforms/apple2/README.md](platforms/apple2/README.md).
+
 ## Repository layout
 
 ```
 src/game/          the game in portable C: rules, computer team, screens (shared by all platforms)
 src/include/       the platform interface the game calls: graphics, text, keys, sound
-platforms/mpf2/    the MPF-II platform: 6502 assembly, startup, linker config, Makefile
+src/asm/           6502 assembly shared by the platforms: map view, lines, text, title, sound
+platforms/mpf2/    the MPF-II platform: pages, keyboard, startup, linker config, Makefile
+platforms/apple2/  the Apple II platform: the same, plus the boot loader and the disk image
 data/              field map, font, title picture (text files, edit by hand)
 tools/             Python scripts that turn data/ into assembler includes
 docs/              game design and porting notes, pictures
-dist/              ready-made files for the MPF-II
+dist/              ready-made files for the MPF-II and the Apple II
 ```
 
 - [docs/design.md](docs/design.md): the game's rules and behaviour in detail.
-- [docs/porting.md](docs/porting.md): what a new platform has to provide, and notes for the Apple II port.
+- [docs/porting.md](docs/porting.md): what a new platform has to provide, and how the Apple II port differs.
 
 ## Ports
 
 | Platform | State |
 |---|---|
 | Multitech MPF-II | ✅ Version 1.0 |
-| Apple II | Planned |
+| Apple II (II+, IIe) | ✅ Version 1.1, tested in the Apple2TS emulator |
 
 ## Versions
 

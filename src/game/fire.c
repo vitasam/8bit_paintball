@@ -85,7 +85,7 @@ static unsigned char clear_line(unsigned char i0, unsigned char j0,
 }
 
 /* A number 0-14 for the hit roll. The generator is a 16-bit Galois LFSR
-   (as the hiss in platforms/mpf2/sound.s); before each roll the key-wait counter
+   (as the hiss in src/asm/sound.s); before each roll the key-wait counter
    is mixed in, so the result depends on the player's timing. */
 static unsigned char roll15(void)
 {

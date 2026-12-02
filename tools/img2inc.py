@@ -13,7 +13,7 @@ row: 3456 -> about 1040 bytes for the title), packed:
   $00-$7F        one byte as it is
   $80+n, value   n times value (n = 3..127)
   $80            end
-platforms/mpf2/title.s unpacks it onto the draw page.
+src/asm/title.s unpacks it onto the draw page.
 
 Standard library only (make runs it).
 Usage: python3 tools/img2inc.py data/title.txt -o build/mpf2/title.inc

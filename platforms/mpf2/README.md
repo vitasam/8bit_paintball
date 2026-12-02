@@ -16,7 +16,7 @@ make wav        # build/mpf2/game.wav (needs mpf2wav.py, see below)
 The build:
 
 1. `tools/font2inc.py`, `tools/gen_tiles.py`, `tools/map2inc.py` and `tools/img2inc.py` turn the font, the tile and figure images, the map and the title picture into assembler includes in `build/mpf2/`.
-2. cc65 compiles the game (`src/game/*.c`); ca65 assembles it and the platform code (`platforms/mpf2/*.s`).
+2. cc65 compiles the game (`src/game/*.c`); ca65 assembles it, the asm shared by all platforms (`src/asm/*.s`) and the MPF-II's own (`platforms/mpf2/*.s`).
 3. ld65 links everything with `mpf2.cfg` into one binary for `$4000`.
 4. `mpf2wav.py` writes the cassette image: file name `PBALL`, type `$02`, load address `$4000`.
 
@@ -64,12 +64,9 @@ The tape format (from `mpf2wav.py`): a pilot tone, then a header block (`name[6]
 | `Makefile` | the MPF-II build, run from the repo root |
 | `mpf2.cfg` | ld65 memory layout |
 | `crt0.s` | C startup |
-| `hwlib.s`, `isolib.s` | the C interface (`src/include/hwlib.h`, `isolib.h`) |
 | `hires.s` | pages, row addresses, clearing, copying |
-| `line.s` | lines (OR or XOR) |
-| `text.s` | text from the font |
-| `keyboard.s` | keyboard matrix scan |
-| `sound.s` | click, shot sweep, hit hiss |
-| `iso.s`, `map.s` | the isometric view and the map |
-| `title.s` | unpacks the title picture |
-| `zp.s` and `*.inc` | zero page variables, hardware addresses, shared constants |
+| `keyboard.s`, `keyboard.inc` | keyboard matrix scan, key codes |
+| `hw.inc` | MPF-II addresses; `PAGE_EOR` / `PAGE_HI` for the shared code |
+| `platform.h` | what the C game shows differently here: name `MPF2-PAINTBALL`, key help |
+
+Shared with the other platforms (`src/asm/`): `hwlib.s`, `isolib.s` (the C interface, `src/include/hwlib.h`, `isolib.h`), `line.s` (lines, OR or XOR), `text.s` (text from the font), `sound.s` (click, shot sweep, hit hiss), `iso.s`, `map.s` (the isometric view and the map), `title.s` (unpacks the title picture), `zp.s` and `*.inc` (zero page variables, shared constants).

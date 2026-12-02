@@ -10,12 +10,12 @@
 #define MAP_SIZE   16
 #define MAP_INDEX(i, j) ((unsigned char)(((j) << 4) | (i)))
 
-/* tile codes in map_data (platforms/mpf2/map.inc, tools/map2inc.py) */
+/* tile codes in map_data (src/asm/map.inc, tools/map2inc.py) */
 #define TILE_VOID  0
 #define TILE_FLOOR 1
 #define TILE_WALL  2
 
-/* occupant codes (platforms/mpf2/map.inc): who stands on a tile and which way he
+/* occupant codes (src/asm/map.inc): who stands on a tile and which way he
    faces (0-7): FIG_YOURS + facing or FIG_RIVAL + facing; FIG_NONE = nobody */
 #define FIG_NONE   0
 #define FIG_YOURS  1

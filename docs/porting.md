@@ -1,9 +1,10 @@
 # Porting
 
-The game is split in two:
+The game is split in three:
 
 - **`src/game/`** — the game in portable C (cc65): rules, the computer team, the panel, the screens. It is the same on every platform.
-- **`platforms/<platform>/`** — everything that touches the hardware: startup, linker config, graphics, text, keyboard, sound, and the Makefile. The MPF-II is `platforms/mpf2/`.
+- **`src/asm/`** — 6502 assembly shared by the platforms: the C interface (`hwlib.s`, `isolib.s`), the isometric view, the map, lines, text, the title picture, sound. It reaches the hardware only through the platform's files below.
+- **`platforms/<platform>/`** — everything that differs: startup (`crt0.s`), linker config, the hi-res pages (`hires.s`), the keyboard (`keyboard.s`), the addresses (`hw.inc`), what the screen says (`platform.h`), and the Makefile. The MPF-II is `platforms/mpf2/`, the Apple II `platforms/apple2/`.
 
 The game talks to the platform only through the headers in **`src/include/`** (plus `title_draw` in `src/game/game.h`). A new platform provides these functions and variables, and the game compiles unchanged — as long as the screen is a 280×192 bitmap (see [What the game assumes](#what-the-game-assumes)).
 
@@ -22,7 +23,7 @@ The game talks to the platform only through the headers in **`src/include/`** (p
 | `hw_hex(col, row, v)` | Two hex digits |
 | `hw_line(x0, y0, x1, y1)` | A line; `hw_line_or()` / `hw_line_xor()` choose whether it sets or flips dots |
 | `hw_key()` | Wait for a key; returns its code: ASCII for letters, digits and SPACE, and `KEY_LEFT`, `KEY_RIGHT`, `KEY_UP`, `KEY_DOWN`, `KEY_RETURN`. While waiting it counts `hw_ticks` (used to stir the dice) |
-| `hw_shift()` | Was SHIFT held with the last key? (SHIFT + ←/→ turns a player) |
+| `hw_shift()` | Was SHIFT held with the last key? (SHIFT + ←/→ turns a player; on the Apple II `,` and `.` stand for it) |
 | `hw_wait(ms)` | Wait 1–255 ms |
 
 ### `isolib.h` — the isometric view
@@ -51,14 +52,16 @@ The game talks to the platform only through the headers in **`src/include/`** (p
 - **Two pages** for flicker-free drawing (`hw_flip`, `hw_copy`), or something that behaves like them.
 - **Byte layout like the Apple II hi-res screen:** 7 dots per byte, bit 0 leftmost, bit 7 unused. The tile and figure images (`tools/gen_tiles.py`), the font (`tools/font2inc.py`) and the title picture (`tools/img2inc.py`) are made for it.
 - **cc65 for the 6502:** the game is compiled with `-t none` and links with cc65's `none.lib`; the platform supplies the startup (`crt0.s`) and the memory layout (`.cfg`).
-- **Memory:** the MPF-II build is 22.7 KB of code and data, plus 1.2 KB of variables, a 2 KB C stack and zero page `$60–$98`.
+- **Memory:** the MPF-II build is 22.7 KB of code and data (the Apple II build 22.5 KB), plus 1.2 KB of variables, a 2 KB C stack and zero page `$60–$98`.
+- **A `platform.h`** with the name shown on the start screen (`GAME_NAME`, `TITLE_ROWS`: name and version on one row or two) and the seven key-help lines of the panel (`HELP_1` … `HELP_7`).
 
-## Notes for the Apple II port
+## How the Apple II port differs
 
-The MPF-II is an Apple II clone, so most of `platforms/mpf2/` should carry over: the hi-res byte layout, the line, text, view and title code, and the speaker at `$C030`. These are the differences we know of. **None of them is tested yet.**
+The MPF-II is an Apple II clone, so the Apple II port (`platforms/apple2/`) shares everything in `src/game/` and `src/asm/` and needed only these changes. Tested in the Apple2TS emulator as an Apple IIe and an Apple II+.
 
-- **Page 2 is at `$4000`, not `$A000`.** The MPF-II code selects page 2 by OR-ing `$80` into a row's high byte (`$20–$3F` → `$A0–$BF`, `draw_ofs` in `hires.s`). For `$40–$5F` that has to become an EOR with `$60`, or an add of `$20`. Page 1 is at `$2000` on both, and `$C054`/`$C055` show page 1 / page 2 on both.
-- **No `$C051` black-and-white switch.** On the Apple II `$C051` switches to *text* mode. Use `$C050` (graphics), `$C057` (hi-res) and `$C052` (full screen). On a colour monitor the white dots show colour fringes; a monochrome monitor gives the MPF-II look.
-- **The program cannot load at `$4000`**, because that is page 2. The 22.7 KB has to fit around both pages: from `$6000`, and with DOS 3.3 in memory only up to about `$95FF` (13.5 KB). So the port needs a smaller program, part of it at `$0800–$1FFF`, a loader without DOS, or a single page. This is the main work of the port.
-- **The keyboard is different.** `$C000` gives the ASCII code of the last key (bit 7 = new key) and `$C010` clears it. An Apple II or II+ has only ← and →, and SHIFT cannot be read on its own. So moving and turning need other keys there (for example I/J/K/L to move, and `,` / `.` to turn); the Apple IIe has all four arrows.
-- **Distribution:** most Apple II users load from disk, so a `.dsk` disk image rather than a tape.
+- **Page 2 is at `$4000`, not `$A000`.** The draw page is chosen by `draw_ofs`: `$00` for page 1, `PAGE_EOR` for page 2. The MPF-II ORs `$80` into a row's high byte (`$20–$3F` → `$A0–$BF`); the Apple II EORs `$60` (`$20–$3F` → `$40–$5F`). The shared code does this with the macro `PAGE_HI` and the constant `PAGE_EOR` from the platform's `hw.inc`. Page 1 is at `$2000` on both, and `$C054`/`$C055` show page 1 / page 2 on both.
+- **No `$C051` black-and-white switch.** On the Apple II `$C051` switches to *text* mode. `hires.s` uses `$C050` (graphics), `$C052` (full screen) and `$C057` (hi-res). On a colour monitor single dots show colour fringes; a monochrome monitor (or an emulator's monochrome mode) gives the MPF-II look.
+- **The game lives at `$6000–$BFFF`**, above both pages, and is loaded by our own boot sector (`boot.s`) without DOS: the Disk II controller's ROM loads the boot sector, which then uses the ROM's own sector read routine to load tracks 1–6 (about 4 s). `tools/mkdsk.py` builds the `.dsk`. The variables and the C stack stay at `$0800–$1FFF`, as on the MPF-II.
+- **The keyboard is different.** `$C000` gives the ASCII code of the last key (bit 7 = new key) and `$C010` clears it. An Apple II+ has only ← and →, and SHIFT cannot be read on its own. `keyboard.s` therefore turns the codes into the MPF-II's key codes: I/J/K/L work as the arrows, and `,` / `.` are reported as ← / → with SHIFT held (turning); lower case is folded to upper case. So `src/game/main.c` is the same for both.
+- **What the screen says** (the name and the key help in the panel) comes from the platform's `platform.h`.
+- **Distribution:** a bootable `.dsk` disk image instead of a tape.

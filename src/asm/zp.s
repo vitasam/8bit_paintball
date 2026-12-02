@@ -15,7 +15,7 @@ gptr:     .res 2        ; glyph pointer (text.s). Not "ptr2": cc65 uses that nam
 tmp:      .res 2        ; scratch
 
 ; --- hi-res pages (hires.s) ----------------------------------------------
-draw_ofs: .res 1        ; $00 = drawing on page 1, $80 = drawing on page 2
+draw_ofs: .res 1        ; $00 = drawing on page 1, PAGE_EOR (hw.inc) = page 2
 
 ; --- line drawing (line.s) -----------------------------------------------
 lx0:      .res 2        ; start x, 0-279

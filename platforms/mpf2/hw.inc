@@ -52,3 +52,15 @@ PAGE2_HI    = >HIRES2   ; $A0
 
 ; --- Monitor ROM routines ----------------------------------------------
 MON_COUT    = $FDED     ; print character in A (tested in Hello World)
+
+; --- Draw page (used by the shared code in src/asm/) -------------------
+; draw_ofs (zp.s) is $00 while drawing on page 1 and PAGE_EOR while
+; drawing on page 2. Page 1 rows are at $2000-$3FFF; page 2 is page 1
+; with bit 7 of the high byte set ($A000-$BFFF).
+PAGE_EOR    = $80       ; page 1 high byte EOR this = page 2
+
+; PAGE_HI - A = high byte of a page 1 address -> same address on the
+;   draw page. (On the MPF-II ORA and EOR give the same result.)
+.macro PAGE_HI
+        ora draw_ofs
+.endmacro

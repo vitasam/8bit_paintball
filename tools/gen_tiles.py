@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Generate the pre-rendered isometric tile and player images for platforms/mpf2/iso.s.
+"""Generate the pre-rendered isometric tile and player images for src/asm/iso.s.
 
 Why images and not lines
 ------------------------
-The map view puts every tile centre at x = 112 + 28*a (see platforms/mpf2/iso.s).
+The map view puts every tile centre at x = 112 + 28*a (see src/asm/iso.s).
 28 = 4 * 7, so every tile starts on a byte boundary of the hi-res screen
 and the same bytes can be copied for every tile: no shifting, no line
 drawing, no clipping. The images are still drawn as wireframe lines,
@@ -44,7 +44,7 @@ Output format (one image)
 
 Also writes WALL_H, so the code knows how high the wall's top face is,
 and fig_lo / fig_hi: the addresses of the 16 player images, indexed by
-occupant code - 1 (platforms/mpf2/map.inc): your team 1-8, computer team 9-16,
+occupant code - 1 (src/asm/map.inc): your team 1-8, computer team 9-16,
 facing 0-7 within a team.
 
 Usage

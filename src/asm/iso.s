@@ -29,6 +29,7 @@
 ; as iso_draw_scene would draw it.
 
 ISO_IMPL = 1
+        .include "hw.inc"               ; PAGE_HI, PAGE_EOR (platform)
         .include "zp.inc"
         .include "map.inc"
         .include "iso.inc"
@@ -139,9 +140,9 @@ iso_copy_rows:
         sta ptr
         sta gptr
         lda row_hi,x
-        ora draw_ofs
+        PAGE_HI                 ; draw page
         sta ptr+1               ; ptr = draw page
-        eor #$80                ; ($20xx <-> $A0xx)
+        eor #PAGE_EOR           ; the other page
         sta gptr+1              ; gptr = shown page
         ldy #39
 @byte:  lda (gptr),y
@@ -163,7 +164,7 @@ clear_band:
 @row:   lda row_lo,x
         sta ptr
         lda row_hi,x
-        ora draw_ofs
+        PAGE_HI
         sta ptr+1
         ldy #32
         lda (ptr),y
@@ -211,7 +212,7 @@ iso_blit:
         sta @ld+1
         sta @st+1
         lda row_hi,x
-        ora draw_ofs
+        PAGE_HI
         sta @ld+2
         sta @st+2
         lda (img),y             ; byte count

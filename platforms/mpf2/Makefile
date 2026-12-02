@@ -16,14 +16,15 @@ PYTHON    := python3
 MPF2TOOLS ?= ../mpf-ii_retro_6502/Misc/MPF2Tools
 
 PLAT      := platforms/mpf2
+SHARED    := src/asm
 BUILD     := build/mpf2
 NAME      := game
 TAPENAME  := PBALL
 LOADADDR  := 4000
 CFG       := $(PLAT)/mpf2.cfg
 
-ASFLAGS   := --cpu 6502 -I $(PLAT) -I $(BUILD) -g
-CFLAGS    := -t none --cpu 6502 -O -g -I src/include -I src/game
+ASFLAGS   := --cpu 6502 -I $(PLAT) -I $(SHARED) -I $(BUILD) -g
+CFLAGS    := -t none --cpu 6502 -O -g -I $(PLAT) -I src/include -I src/game
 CLIB      := none.lib
 
 # Link order fixes the memory layout: startup and the C interface to the
@@ -32,11 +33,17 @@ C_IFACE   := crt0 hwlib isolib
 GAME_C    := ai fire main players view
 ASM_MODS  := hires iso keyboard line map sound text title zp
 
+# Which asm modules are the MPF-II's own (platforms/mpf2/); the others
+# are shared by all platforms (src/asm/).
+PLAT_MODS := crt0 hires keyboard
+
 IFACE_OBJ := $(patsubst %,$(BUILD)/%.o,$(C_IFACE))
 GAME_OBJ  := $(patsubst %,$(BUILD)/game_%.o,$(GAME_C))
 ASM_OBJ   := $(patsubst %,$(BUILD)/%.o,$(ASM_MODS))
-INCS      := $(wildcard $(PLAT)/*.inc)
-HDRS      := $(wildcard src/include/*.h) $(wildcard src/game/*.h)
+PLAT_OBJ  := $(patsubst %,$(BUILD)/%.o,$(PLAT_MODS))
+SHARED_OBJ := $(filter-out $(PLAT_OBJ),$(IFACE_OBJ) $(ASM_OBJ))
+INCS      := $(wildcard $(PLAT)/*.inc) $(wildcard $(SHARED)/*.inc)
+HDRS      := $(wildcard src/include/*.h) $(wildcard src/game/*.h) $(PLAT)/platform.h
 
 BIN       := $(BUILD)/$(NAME).bin
 WAV       := $(BUILD)/$(NAME).wav
@@ -75,7 +82,10 @@ $(BUILD)/title.o: $(TITLE_INC)
 
 # --- compile and link --------------------------------------------------
 # Static pattern rules (also right with GNU make 3.81 on macOS)
-$(IFACE_OBJ) $(ASM_OBJ): $(BUILD)/%.o: $(PLAT)/%.s $(INCS) | $(BUILD)
+$(PLAT_OBJ): $(BUILD)/%.o: $(PLAT)/%.s $(INCS) | $(BUILD)
+	$(AS) $(ASFLAGS) -l $(BUILD)/$*.lst -o $@ $<
+
+$(SHARED_OBJ): $(BUILD)/%.o: $(SHARED)/%.s $(INCS) | $(BUILD)
 	$(AS) $(ASFLAGS) -l $(BUILD)/$*.lst -o $@ $<
 
 $(GAME_OBJ): $(BUILD)/game_%.o: src/game/%.c $(HDRS) | $(BUILD)

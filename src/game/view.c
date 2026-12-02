@@ -30,6 +30,7 @@
 #include "isolib.h"
 #include "sound.h"
 #include "game.h"
+#include "platform.h"             /* name, key help (platforms/<name>/) */
 
 #define PANEL_COL   33          /* text panel: columns 33-39 */
 #define SEP_X       227         /* line between map and panel */
@@ -102,13 +103,13 @@ static void panel_labels(void)
     hw_text(PANEL_COL, ROW_TEAM, "TEAM");
     hw_text(PANEL_COL, ROW_TURN, "TURN");
     hw_text(PANEL_COL, ROW_RIVAL, "RIVALS");
-    hw_text(PANEL_COL, ROW_HELP, "ARROWS");
-    hw_text(PANEL_COL, ROW_HELP + 1, "=MOVE");
-    hw_text(PANEL_COL, ROW_HELP + 2, "SHIFT+");
-    hw_text(PANEL_COL, ROW_HELP + 3, "<>=TURN");
-    hw_text(PANEL_COL, ROW_HELP + 4, "F=FIRE");
-    hw_text(PANEL_COL, ROW_HELP + 5, "SPC=NXT");
-    hw_text(PANEL_COL, ROW_HELP + 6, "RET=END");
+    hw_text(PANEL_COL, ROW_HELP, HELP_1);
+    hw_text(PANEL_COL, ROW_HELP + 1, HELP_2);
+    hw_text(PANEL_COL, ROW_HELP + 2, HELP_3);
+    hw_text(PANEL_COL, ROW_HELP + 3, HELP_4);
+    hw_text(PANEL_COL, ROW_HELP + 4, HELP_5);
+    hw_text(PANEL_COL, ROW_HELP + 5, HELP_6);
+    hw_text(PANEL_COL, ROW_HELP + 6, HELP_7);
 }
 
 static const char *const shot_words[4] = { "    ", "WALL", "MISS", "HIT " };
@@ -571,7 +572,12 @@ void view_start(void)
     hw_line(135, 49, 278, 49);
     hw_line(135, 6, 135, 49);
     hw_line(278, 6, 278, 49);
-    centre(2, "MPF2-PAINTBALL " GAME_VERSION);
+#if TITLE_ROWS == 1
+    centre(2, GAME_NAME " " GAME_VERSION);
+#else
+    centre(2, GAME_NAME);
+    centre(3, GAME_VERSION);
+#endif
     centre(4, "4 AGAINST 4");
     centre(9, "DIFFICULTY");
     *t++ = level > 0 ? '<' : ' ';               /* "< 2 NORMAL >" */

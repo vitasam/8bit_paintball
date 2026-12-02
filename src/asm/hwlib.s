@@ -10,6 +10,7 @@
 ;   - A, X, Y and our own zero page may be changed freely; cc65's sp is
 ;     only changed by popping our own arguments.
 
+        .include "hw.inc"               ; PAGE_EOR (platform)
         .include "zp.inc"
 
         .import popa, popax
@@ -105,7 +106,7 @@ _hw_shift:
 ; void hw_swap(void) - draw on the other page (call again to go back)
 _hw_swap:
         lda draw_ofs
-        eor #$80
+        eor #PAGE_EOR
         sta draw_ofs
         rts
 

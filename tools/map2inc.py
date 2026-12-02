@@ -20,7 +20,7 @@ right corner, its bottom-left corner the left corner.
 Output
 ------
   map_data: 256 bytes, index = j * 16 + i. Tile codes (must match
-  platforms/mpf2/map.inc and src/game/game.h): 0 = void, 1 = floor, 2 = wall
+  src/asm/map.inc and src/game/game.h): 0 = void, 1 = floor, 2 = wall
   map_start_i, map_start_j: 8 bytes each, the start tiles of players
   1-4 (your team) then A-D (computer team)
 

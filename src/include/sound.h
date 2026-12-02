@@ -1,4 +1,4 @@
-/* sound.h - game sounds (platforms/mpf2/sound.s), callable from C (cc65)
+/* sound.h - game sounds (src/asm/sound.s), callable from C (cc65)
  *
  * Built-in speaker at $C030 (confirmed 2026-11-27). Each call stops the
  * program while the sound plays.
